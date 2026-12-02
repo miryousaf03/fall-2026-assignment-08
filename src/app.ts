@@ -32,8 +32,8 @@ app.get('/api/v1/add', function (req, res) {
       error:"Invalid operands"
     });
   }
-  const result=a+b;
-  return res.status(200).json({result:a+b});
+  const result = a + b;
+  return res.status(200).json({ result });
 });
 
 // TODO: Implement the subtract endpoint
@@ -60,7 +60,7 @@ app.get('/api/v1/subtract', function (req, res) {
     });
   }
   const result=a-b;
-  return res.status(200).json({result:a-b});
+  return res.status(200).json({result});
 });
 
 // TODO: Implement the multiply endpoint
@@ -87,7 +87,7 @@ app.get('/api/v1/multiply', function (req, res) {
     });
   }
   const result=a*b;
-  return res.status(200).json({result:a*b});
+  return res.status(200).json({result});
 });
 
 // TODO: Implement the divide endpoint
@@ -121,5 +121,5 @@ app.get('/api/v1/divide', function (req, res) {
     });
   }
   const result=a/b;
-  return res.status(200).json({result:a/b});
+  return res.status(200).json({result});
 });
