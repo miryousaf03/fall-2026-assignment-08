@@ -15,22 +15,21 @@ app.get('/health', function (_, res) {
 // - If either `a` or `b` is missing or not a valid number, return 400: { error: 'Invalid operands' }
 app.get('/api/v1/add', function (req, res) {
   if(req.query.a===undefined||req.query.b===undefined){
-    return 
-    res.status(400).json({
-     error:"Invalid Operands"
+    return res.status(400).json({
+     error:"Invalid operands"
     });
   }
   if(req.query.a===''||req.query.b===''){
     return res.status(400).json({
-      error:"Invalid Operands"
+      error:"Invalid operands"
     });
   }
   const a=Number(req.query.a);
   const b=Number(req.query.b);
-  if(!isFinite(a)||!isFinite(b))
+  if(!Number.isFinite(a)||!Number.isFinite(b))
   {
     return res.status(400).json({
-      error:"Invalid Operands"
+      error:"Invalid operands"
     });
   }
   const result=a+b;
@@ -44,20 +43,20 @@ app.get('/api/v1/add', function (req, res) {
 app.get('/api/v1/subtract', function (req, res) {
   if(req.query.a===undefined||req.query.b===undefined){
     return res.status(400).json({
-     error:"Invalid Operands"
+     error:"Invalid operands"
     });
   }
   if(req.query.a===''||req.query.b===''){
     return res.status(400).json({
-      error:"Invalid Operands"
+      error:"Invalid operands"
     });
   }
   const a=Number(req.query.a);
   const b=Number(req.query.b);
-  if(!isFinite(a)||!isFinite(b))
+  if(!Number.isFinite(a)||!Number.isFinite(b))
   {
     return res.status(400).json({
-      error:"Invalid Operands"
+      error:"Invalid operands"
     });
   }
   const result=a-b;
@@ -71,20 +70,20 @@ app.get('/api/v1/subtract', function (req, res) {
 app.get('/api/v1/multiply', function (req, res) {
   if(req.query.a===undefined||req.query.b===undefined){
     return res.status(400).json({
-     error:"Invalid Operands"
+     error:"Invalid operands"
     });
   }
   if(req.query.a===''||req.query.b===''){
     return res.status(400).json({
-      error:"Invalid Operands"
+      error:"Invalid operands"
     });
   }
   const a=Number(req.query.a);
   const b=Number(req.query.b);
-  if(!isFinite(a)||!isFinite(b))
+  if(!Number.isFinite(a)||!Number.isFinite(b))
   {
     return res.status(400).json({
-      error:"Invalid Operands"
+      error:"Invalid operands"
     });
   }
   const result=a*b;
@@ -98,26 +97,27 @@ app.get('/api/v1/multiply', function (req, res) {
 // - If `b` is 0, return 400: { error: 'Division by zero' }
 app.get('/api/v1/divide', function (req, res) {
   if(req.query.a===undefined||req.query.b===undefined){
-    res.status(400).json({
-     error:"Invalid Operands"
+   return res.status(400).json({
+     error:"Invalid operands"
     });
   }
   if(req.query.a===''||req.query.b===''){
     return res.status(400).json({
-      error:"Invalid Operands"
+      error:"Invalid operands"
     });
   }
   const a=Number(req.query.a);
   const b=Number(req.query.b);
-  if(b===0){
-    return res.status(400).json({
-      error: 'Division by zero'
-    });
-  }
-  if(!isFinite(a)||!isFinite(b))
+
+  if(!Number.isFinite(a)||!Number.isFinite(b))
   {
    return res.status(400).json({
-      error:"Invalid Operands"
+      error:"Invalid operands"
+    });
+  }
+    if(b===0){
+    return res.status(400).json({
+      error: 'Division by zero'
     });
   }
   const result=a/b;
