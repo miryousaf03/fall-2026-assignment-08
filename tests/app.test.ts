@@ -41,6 +41,41 @@ describe('GET /api/v1/add', () => {
     expect(res.statusCode).toEqual(400);
     expect(res.body).toEqual({ error:'Invalid operands' })
   });
+    it('should return 400 if operands are empty', async () => {
+    const res = await request.get('/api/v1/add').query({ a: '', b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should return 400 if only a is provided', async () => {
+    const res = await request.get('/api/v1/add').query({ a: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should return 400 if only b is provided', async () => {
+    const res = await request.get('/api/v1/add').query({ b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should handle decimals', async () => {
+    const res = await request.get('/api/v1/add').query({ a: '1.5', b: '2.5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 4 });
+  });
+
+  it('should handle zero as an operand', async () => {
+    const res = await request.get('/api/v1/add').query({ a: '0', b: '5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 5 });
+  });
+
+  it('should return 400 for Infinity', async () => {
+    const res = await request.get('/api/v1/add').query({ a: 'Infinity', b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 });
 
 // ============================================================
@@ -70,6 +105,41 @@ describe('GET /api/v1/subtract', () => {
     expect(res.statusCode).toEqual(400);
     expect(res.body).toEqual({error:'Invalid operands'});
   });
+    it('should return 400 if operands are empty', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: '', b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should return 400 if only a is provided', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should return 400 if only b is provided', async () => {
+    const res = await request.get('/api/v1/subtract').query({ b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should handle decimals', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: '5.5', b: '2.5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 3 });
+  });
+
+  it('should handle zero as an operand', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: '0', b: '5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: -5 });
+  });
+
+  it('should return 400 for Infinity', async () => {
+    const res = await request.get('/api/v1/subtract').query({ a: 'Infinity', b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
 });
 
 // ============================================================
@@ -98,6 +168,41 @@ describe('GET /api/v1/multiply', () => {
     const res=await request.get('/api/v1/multiply?a=yousaf&b=nasir');
     expect(res.statusCode).toEqual(400);
     expect(res.body).toEqual({error:'Invalid operands'});
+  });
+    it('should return 400 if operands are empty', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: '', b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should return 400 if only a is provided', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should return 400 if only b is provided', async () => {
+    const res = await request.get('/api/v1/multiply').query({ b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should handle decimals', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: '1.5', b: '2' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 3 });
+  });
+
+  it('should handle zero as an operand', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: '0', b: '5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 0 });
+  });
+
+  it('should return 400 for Infinity', async () => {
+    const res = await request.get('/api/v1/multiply').query({ a: 'Infinity', b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
   });
 });
 
@@ -133,5 +238,46 @@ describe('GET /api/v1/divide', () => {
     const res=await request.get('/api/v1/divide?a=10&b=0');
     expect(res.statusCode).toEqual(400);
     expect(res.body).toEqual({error:'Division by zero'});
+  });
+    it('should return 400 if operands are empty', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: '', b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should return 400 if only a is provided', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should return 400 if only b is provided', async () => {
+    const res = await request.get('/api/v1/divide').query({ b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
+  });
+
+  it('should handle decimals', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: '7.5', b: '2.5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 3 });
+  });
+
+  it('should return 0 when a is 0', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: '0', b: '5' });
+    expect(res.statusCode).toEqual(200);
+    expect(res.body).toEqual({ result: 0 });
+  });
+
+  it('should return 400 for 0 divided by 0', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: '0', b: '0' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Division by zero' });
+  });
+
+  it('should return 400 for Infinity', async () => {
+    const res = await request.get('/api/v1/divide').query({ a: 'Infinity', b: '5' });
+    expect(res.statusCode).toEqual(400);
+    expect(res.body).toEqual({ error: 'Invalid operands' });
   });
 });
